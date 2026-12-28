@@ -2,107 +2,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Prakash | Developer Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-            text-align: center;
-        }
+:root {
+    --bg: #080d1b;
+    --card: #111a30;
+    --blue: #38bdf8;
+    --purple: #818cf8;
+    --white: #f8fafc;
+    --muted: #a5b4cc;
+}
 
-        nav {
-            padding: 25px;
-            background: #1e293b;
-            font-size: 22px;
-            color: #38bdf8;
-            font-weight: bold;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
 
-        .hero {
-            padding: 100px 20px;
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        .hero h1 {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,27,0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 8%;
+    border-bottom: 1px solid #26334c;
+}
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .hero p {
-            color: #cbd5e1;
-            font-size: 18px;
-            line-height: 1.8;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 14px 28px;
-            background: #38bdf8;
-            color: #0f172a;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
 
-        .about {
-            padding: 50px 20px;
-            background: #1e293b;
-        }
+.nav-links a:hover {
+    color: var(--blue);
+}
 
-        .about h2 {
-            color: #38bdf8;
-            margin-bottom: 20px;
-        }
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
 
-        footer {
-            padding: 25px;
-            color: #94a3b8;
-        }
-    </style>
+section {
+    padding: 90px 8%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    radial-gradient(circle at 20% 20%, #312e8140, transparent 35%),
+    radial-gradient(circle at 80% 80%, #0284c740, transparent 35%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 27px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    color: #07111f;
+    font-weight: bold;
+    border-radius: 8px;
+    margin: 6px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #38bdf855;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.about {
+    background: #101a2d;
+}
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.about-box strong {
+    color: var(--blue);
+}
+
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid #263653;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px #0004;
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.projects {
+    background: #101a2d;
+}
+
+.project-tag {
+    display: inline-block;
+    background: #1e3a5f;
+    color: #7dd3fc;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.learning {
+    text-align: center;
+}
+
+.learning-box {
+    max-width: 650px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid #263653;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.learning-box p {
+    color: var(--muted);
+}
+
+.contact {
+    background: #101a2d;
+    text-align: center;
+}
+
+.contact p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #26334c;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #111a30;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <nav>MY PORTFOLIO</nav>
+<header>
+<nav>
+    <a href="#home" class="logo">Om.dev</a>
 
-    <section class="hero">
-        <h1>Hello, I'm <span>Om Prakash</span></h1>
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div>
+    <p>WELCOME TO MY PORTFOLIO</p>
+
+    <h1>Hello, I'm <span class="gradient">Om Prakash</span></h1>
+
+    <h2>Computer Science Engineering Student</h2>
+
+    <p>
+        I am passionate about technology, coding
+        and learning new skills.
+        <br>
+        Currently exploring Web Development.
+    </p>
+
+    <a href="#about" class="btn">Explore More →</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<h2 class="section-title">About <span>Me</span></h2>
+
+<div class="about-box reveal">
+    <p>
+        Hi! I'm <strong>Om Prakash</strong>,
+        a Computer Science Engineering student
+        interested in web development and technology.
+    </p>
+
+    <br>
+
+    <p>
+        I have learned HTML and CSS and I am
+        continuously improving my development skills.
+        I enjoy creating websites and exploring
+        new technologies.
+    </p>
+
+    <br>
+
+    <p>
+        My goal is to become a skilled developer
+        and build useful digital experiences.
+    </p>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2 class="section-title">My <span>Skills</span></h2>
+
+<div class="skills-grid">
+
+    <div class="card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML</h3>
+        <p>Building structured and meaningful web pages.</p>
+    </div>
+
+    <div class="card reveal">
+        <div class="skill-icon">🎨</div>
+        <h3>CSS</h3>
+        <p>Creating beautiful layouts and responsive designs.</p>
+    </div>
+
+    <div class="card reveal">
+        <div class="skill-icon">📚</div>
+        <h3>Currently Learning</h3>
+        <p>Exploring JavaScript and modern web development.</p>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+<h2 class="section-title">My <span>Projects</span></h2>
+
+<div class="projects-grid">
+
+    <div class="card reveal">
+        <h3>Personal Portfolio</h3>
         <p>
-            I am a Computer Science Engineering Student.<br>
-            I am learning Programming and Web Development.<br>
-            Welcome to my personal portfolio!
+            My personal portfolio website built
+            using HTML and CSS to showcase my
+            introduction and development journey.
         </p>
+        <span class="project-tag">HTML + CSS</span>
+        <br><br>
+        <a class="btn" target="_blank"
+        href="https://github.com/omprakashsingh-24/my-portfolio">
+        View on GitHub →
+        </a>
+    </div>
 
-        <a href="#about" class="btn">Explore More</a>
-    </section>
-
-    <section class="about" id="about">
-        <h2>About Me</h2>
-
+    <div class="card reveal">
+        <h3>Upcoming Project</h3>
         <p>
-            I am a CSE student passionate about technology,
-            coding and learning new skills.
+            I am learning new technologies and
+            working towards building more creative
+            web development projects.
         </p>
-    </section>
+        <span class="project-tag">Coming Soon</span>
+    </div>
 
-    <footer>
-        © 2026 Om Prakash | My Portfolio
-    </footer>
+</div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section class="learning" id="journey">
+<h2 class="section-title">My <span>Learning Journey</span></h2>
+
+<div class="learning-box reveal">
+    <h3 class="gradient">Always Learning, Always Growing 🚀</h3>
+    <br>
+    <p>✓ HTML – Learning Completed</p>
+    <p>✓ CSS – Learning Completed</p>
+    <p>📖 JavaScript – Currently Learning</p>
+    <p>🎯 Goal – Become a Skilled Web Developer</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<h2 class="section-title">Contact <span>Me</span></h2>
+
+<p>
+    Interested in connecting or collaborating?
+    Visit my GitHub profile.
+</p>
+
+<a href="https://github.com/omprakashsingh-24"
+target="_blank" class="btn">
+    GitHub Profile →
+</a>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Om Prakash | My Portfolio</p>
+    <p>Designed with HTML, CSS & JavaScript ❤️</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
